@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard Portal</title>
+    <!-- Google Fonts: Plus Jakarta Sans for modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js for Attendance Chart -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Login Modal -->
+    <div id="login-modal" class="login-overlay">
+        <div class="login-card">
+            <div class="login-header">
+                <h2><i class="fa-solid fa-graduation-cap"></i> EduPortal</h2>
+                <p>Sign in to access your dashboard</p>
+            </div>
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="login-email">Email Address</label>
+                    <div class="input-wrapper">
+                        <i class="fa-regular fa-envelope"></i>
+                        <input type="email" id="login-email" placeholder="student@university.edu" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="login-password">Password</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="login-password" placeholder="••••••••" required>
+                    </div>
+                </div>
+                <div class="login-options">
+                    <label class="remember-me">
+                        <input type="checkbox"> Remember me
+                    </label>
+                    <a href="#" class="forgot-pwd">Forgot password?</a>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block login-btn">
+                    Sign In <i class="fa-solid fa-arrow-right"></i>
+                </button>
+                <div style="text-align: center; margin-top: 20px; font-size: 14px; font-weight: 500; color: var(--secondary);">
+                    Don't have an account? <a href="#" id="show-signup" style="color: var(--primary); font-weight: 700;">Sign Up</a>
+                </div>
+            </form>
+
+            <form id="signup-form" style="display: none;">
+                <div class="input-group">
+                    <label for="signup-name">Full Name</label>
+                    <div class="input-wrapper">
+                        <i class="fa-regular fa-user"></i>
+                        <input type="text" id="signup-name" placeholder="Alex Johnson" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="signup-email">Email Address</label>
+                    <div class="input-wrapper">
+                        <i class="fa-regular fa-envelope"></i>
+                        <input type="email" id="signup-email" placeholder="student@university.edu" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="signup-password">Password</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="signup-password" placeholder="••••••••" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block login-btn">
+                    Create Account <i class="fa-solid fa-user-plus"></i>
+                </button>
+                <div style="text-align: center; margin-top: 20px; font-size: 14px; font-weight: 500; color: var(--secondary);">
+                    Already have an account? <a href="#" id="show-login" style="color: var(--primary); font-weight: 700;">Sign In</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- Onboarding Modal (Appears after login/signup) -->
+    <div id="onboarding-modal" class="login-overlay" style="display: none; z-index: 9999;">
+        <div class="login-card">
+            <div class="login-header">
+                <h2><i class="fa-solid fa-user-graduate"></i> Welcome!</h2>
+                <p>Please select your branch and year to continue</p>
+            </div>
+            <form id="onboarding-form">
+                <div class="input-group">
+                    <label for="onboarding-branch">Branch</label>
+                    <div class="input-wrapper" style="padding-left: 0;">
+                        <i class="fa-solid fa-code-branch" style="left: 14px;"></i>
+                        <select id="onboarding-branch" required style="width: 100%; padding: 14px 14px 14px 40px; border: none; background: transparent; outline: none; color: var(--primary-text); font-family: inherit; font-size: 14px; font-weight: 500; appearance: none; cursor: pointer;">
+                            <option value="" disabled selected>Select Your Branch</option>
+                            <option value="Computer Science Engineering (CSE)">Computer Science Engineering (CSE)</option>
+                            <option value="Information Technology Engineering (IT)">Information Technology Engineering (IT)</option>
+                            <option value="Data Science Engineering (DS)">Data Science Engineering (DS)</option>
+                            <option value="Artificial Intelligence & Machine Learning Engineering">Artificial Intelligence & Machine Learning Engineering</option>
+                            <option value="Electronics and Communication Engineering (ECE)">Electronics and Communication Engineering (ECE)</option>
+                            <option value="Electrical and electronics engineering (EEE)">Electrical and electronics engineering (EEE)</option>
+                            <option value="Mechanical Engineering (MECH)">Mechanical Engineering (MECH)</option>
+                            <option value="Civil Engineering (CIVIL)">Civil Engineering (CIVIL)</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down" style="position: absolute; right: 16px; left: auto; color: var(--secondary); font-size: 12px; pointer-events: none;"></i>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="onboarding-year">Year of Study</label>
+                    <div class="input-wrapper" style="padding-left: 0;">
+                        <i class="fa-solid fa-calendar" style="left: 14px;"></i>
+                        <select id="onboarding-year" required style="width: 100%; padding: 14px 14px 14px 40px; border: none; background: transparent; outline: none; color: var(--primary-text); font-family: inherit; font-size: 14px; font-weight: 500; appearance: none; cursor: pointer;">
+                            <option value="" disabled selected>Select Your Year</option>
+                            <option value="1st Year">1st Year</option>
+                            <option value="2nd Year">2nd Year</option>
+                            <option value="3rd Year">3rd Year</option>
+                            <option value="4th Year">4th Year</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down" style="position: absolute; right: 16px; left: auto; color: var(--secondary); font-size: 12px; pointer-events: none;"></i>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block login-btn">
+                    Continue to Dashboard <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div id="edit-profile-modal" class="login-overlay" style="display: none;">
+        <div class="login-card">
+            <div class="login-header">
+                <h2><i class="fa-solid fa-user-pen"></i> Edit Profile</h2>
+                <p>Update your personal information</p>
+            </div>
+            <form id="edit-profile-form">
+                <div class="input-group">
+                    <label for="edit-phone">Phone Number</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-phone"></i>
+                        <input type="text" id="edit-phone" placeholder="+91 98765 43210" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="edit-branch">Branch</label>
+                    <div class="input-wrapper" style="padding-left: 0;">
+                        <i class="fa-solid fa-code-branch" style="left: 14px;"></i>
+                        <select id="edit-branch" required style="width: 100%; padding: 14px 14px 14px 40px; border: none; background: transparent; outline: none; color: var(--primary-text); font-family: inherit; font-size: 14px; font-weight: 500; appearance: none; cursor: pointer;">
+                            <option value="Computer Science Engineering (CSE)">Computer Science Engineering (CSE)</option>
+                            <option value="Information Technology Engineering (IT)">Information Technology Engineering (IT)</option>
+                            <option value="Data Science Engineering (DS)">Data Science Engineering (DS)</option>
+                            <option value="Artificial Intelligence & Machine Learning Engineering">Artificial Intelligence & Machine Learning Engineering</option>
+                            <option value="Electronics and Communication Engineering (ECE)">Electronics and Communication Engineering (ECE)</option>
+                            <option value="Electrical and electronics engineering (EEE)">Electrical and electronics engineering (EEE)</option>
+                            <option value="Mechanical Engineering (MECH)">Mechanical Engineering (MECH)</option>
+                            <option value="Civil Engineering (CIVIL)">Civil Engineering (CIVIL)</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down" style="position: absolute; right: 16px; left: auto; color: var(--secondary); font-size: 12px; pointer-events: none;"></i>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="edit-year">Year of Study</label>
+                    <div class="input-wrapper" style="padding-left: 0;">
+                        <i class="fa-solid fa-calendar" style="left: 14px;"></i>
+                        <select id="edit-year" required style="width: 100%; padding: 14px 14px 14px 40px; border: none; background: transparent; outline: none; color: var(--primary-text); font-family: inherit; font-size: 14px; font-weight: 500; appearance: none; cursor: pointer;">
+                            <option value="1st Year">1st Year</option>
+                            <option value="2nd Year">2nd Year</option>
+                            <option value="3rd Year">3rd Year</option>
+                            <option value="4th Year">4th Year</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down" style="position: absolute; right: 16px; left: auto; color: var(--secondary); font-size: 12px; pointer-events: none;"></i>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 12px; margin-top: 24px;">
+                    <button type="button" class="btn btn-outline btn-block" id="cancel-edit-btn">Cancel</button>
+                    <button type="submit" class="btn btn-primary btn-block">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Curriculum Modal -->
+    <div id="curriculum-modal" class="login-overlay" style="display: none;">
+        <div class="login-card" style="max-width: 500px; padding: 32px; text-align: left;">
+            <div class="login-header" style="text-align: left; align-items: flex-start; margin-bottom: 24px;">
+                <h2 id="curr-modal-title" style="font-size: 24px; margin-bottom: 8px;">Course Title</h2>
+                <p id="curr-modal-instructor" style="color: var(--secondary); font-weight: 500;"><i class="fa-solid fa-user-tie"></i> Instructor Name</p>
+            </div>
+            <div style="margin-bottom: 24px;">
+                <h3 style="font-size: 16px; margin-bottom: 16px; color: var(--primary-text);">Syllabus Overview</h3>
+                <ul id="curr-modal-list" style="list-style-type: disc; padding-left: 20px; color: var(--secondary); line-height: 1.8; font-size: 15px;">
+                    <!-- Injected by JS -->
+                </ul>
+            </div>
+            <button type="button" class="btn btn-primary btn-block" id="close-curr-btn">Close Curriculum</button>
+        </div>
+    </div>
+
+    <div class="dashboard-container" id="main-dashboard" style="display: none;">
+        <!-- Sidebar Navigation Menu -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fa-solid fa-graduation-cap"></i> EduPortal</h2>
+                <div class="close-btn" id="close-btn">
+                    <i class="fa-solid fa-xmark"></i>
+                </div>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item active" data-target="dashboard-section">
+                    <a href="#"><i class="fa-solid fa-house"></i> Dashboard</a>
+                </li>
+                <li class="nav-item" data-target="courses-section">
+                    <a href="#"><i class="fa-solid fa-book"></i> My Courses</a>
+                </li>
+                <li class="nav-item" data-target="assignments-section">
+                    <a href="#"><i class="fa-solid fa-file-pen"></i> Assignments</a>
+                </li>
+                <li class="nav-item" data-target="attendance-section">
+                    <a href="#"><i class="fa-solid fa-clipboard-user"></i> Attendance</a>
+                </li>
+                <li class="nav-item" data-target="announcements-section">
+                    <a href="#"><i class="fa-solid fa-bullhorn"></i> Announcements</a>
+                </li>
+                <li class="nav-item" data-target="timetable-section">
+                    <a href="#"><i class="fa-solid fa-calendar-days"></i> Timetable</a>
+                </li>
+                <li class="nav-item" data-target="profile-section">
+                    <a href="#"><i class="fa-solid fa-user"></i> Profile</a>
+                </li>
+                <li class="nav-item logout">
+                    <a href="#"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content Wrapper -->
+        <main class="main-content">
+            <!-- Top Navigation Bar -->
+            <header class="top-nav">
+                <div class="menu-btn" id="menu-btn">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="global-search" placeholder="Search courses, assignments, etc...">
+                </div>
+                <div class="nav-right">
+                    <div class="notification" id="notification-bell">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="badge">3</span>
+                        
+                        <!-- Notification Dropdown -->
+                        <div class="notification-dropdown" id="notification-dropdown">
+                            <div class="notif-header">
+                                <h3>Notifications</h3>
+                                <a href="#">Mark all as read</a>
+                            </div>
+                            <div class="notif-list">
+                                <div class="notif-item unread">
+                                    <div class="notif-icon primary"><i class="fa-solid fa-file-invoice"></i></div>
+                                    <div class="notif-content">
+                                        <h4>Assignment Graded</h4>
+                                        <p>Your 'Portfolio Website' has been graded (95/100).</p>
+                                        <span class="notif-time">2 hours ago</span>
+                                    </div>
+                                    <div class="unread-dot"></div>
+                                </div>
+                                <div class="notif-item unread">
+                                    <div class="notif-icon warning"><i class="fa-solid fa-bullhorn"></i></div>
+                                    <div class="notif-content">
+                                        <h4>New Announcement</h4>
+                                        <p>Mid-Term Exam Schedule has been released.</p>
+                                        <span class="notif-time">5 hours ago</span>
+                                    </div>
+                                    <div class="unread-dot"></div>
+                                </div>
+                                <div class="notif-item unread">
+                                    <div class="notif-icon info"><i class="fa-solid fa-calendar-check"></i></div>
+                                    <div class="notif-content">
+                                        <h4>Class Reminder</h4>
+                                        <p>Web Development Bootcamp starts in 30 minutes.</p>
+                                        <span class="notif-time">Yesterday</span>
+                                    </div>
+                                    <div class="unread-dot"></div>
+                                </div>
+                            </div>
+                            <div class="notif-footer">
+                                <a href="#">View All Activity</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="profile-menu">
+                        <img src="https://ui-avatars.com/api/?name=Alex+Johnson&background=4f46e5&color=fff&size=128"
+                            alt="Profile Picture" class="profile-pic">
+                        <span class="student-name">Alex Johnson</span>
+                        <i class="fa-solid fa-chevron-down" style="font-size: 0.75rem; color: #64748b;"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content Areas -->
+            <div class="content-area">
+
+                <!-- Section 1: Dashboard Overview -->
+                <section id="dashboard-section" class="section-content active">
+                    <h2 class="section-title">Overview</h2>
+
+                    <!-- Overview Cards -->
+                    <div class="cards-grid">
+                        <div class="card stat-card primary">
+                            <div class="card-icon"><i class="fa-solid fa-book-open"></i></div>
+                            <div class="card-details">
+                                <h3>Total Courses</h3>
+                                <h2>6</h2>
+                            </div>
+                        </div>
+                        <div class="card stat-card warning">
+                            <div class="card-icon"><i class="fa-solid fa-file-invoice"></i></div>
+                            <div class="card-details">
+                                <h3>Pending Assignments</h3>
+                                <h2>4</h2>
+                            </div>
+                        </div>
+                        <div class="card stat-card success">
+                            <div class="card-icon"><i class="fa-solid fa-check-circle"></i></div>
+                            <div class="card-details">
+                                <h3>Overall Attendance</h3>
+                                <h2>92%</h2>
+                            </div>
+                        </div>
+                        <div class="card stat-card info">
+                            <div class="card-icon"><i class="fa-solid fa-calendar-check"></i></div>
+                            <div class="card-details">
+                                <h3>Upcoming Classes</h3>
+                                <h2>2</h2>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-widgets">
+                        <!-- Attendance Chart Widget -->
+                        <div class="card widget-card attendance-widget">
+                            <div class="widget-header">
+                                <h3>Attendance Overview</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="attendanceChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Mini Announcements Widget -->
+                        <div class="card widget-card">
+                            <div class="widget-header">
+                                <h3>Recent Announcements</h3>
+                            </div>
+                            <div class="announcement-list limit-view">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 2: My Courses -->
+                <section id="courses-section" class="section-content">
+                    <h2 class="section-title">My Courses</h2>
+                    <div class="courses-grid" id="courses-container">
+                        <!-- Populated by JS -->
+                    </div>
+                </section>
+
+                <!-- Section 3: Assignments -->
+                <section id="assignments-section" class="section-content">
+                    <h2 class="section-title">Assignments</h2>
+                    <div class="card table-card">
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Title</th>
+                                        <th>Subject</th>
+                                        <th>Due Date</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="assignments-table-body">
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 4: Attendance Details -->
+                <section id="attendance-section" class="section-content">
+                    <h2 class="section-title">Detailed Attendance</h2>
+                    <div class="card">
+                        <h3 style="margin-bottom: 1.5rem; color: var(--dark);">Subject Wise Attendance</h3>
+                        <div class="attendance-bars" id="attendance-bars-container">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 5: Announcements -->
+                <section id="announcements-section" class="section-content">
+                    <h2 class="section-title">Announcements</h2>
+                    <div class="card">
+                        <div class="announcement-list full-view" id="full-announcements-container">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 6: Timetable -->
+                <section id="timetable-section" class="section-content">
+                    <h2 class="section-title">Weekly Timetable</h2>
+                    <div class="card table-card">
+                        <div class="table-responsive">
+                            <table class="timetable">
+                                <thead>
+                                    <tr>
+                                        <th>Time</th>
+                                        <th>Monday</th>
+                                        <th>Tuesday</th>
+                                        <th>Wednesday</th>
+                                        <th>Thursday</th>
+                                        <th>Friday</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="timetable-body">
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 7: Profile -->
+                <section id="profile-section" class="section-content">
+                    <h2 class="section-title">My Profile</h2>
+                    <div class="profile-grid">
+                        <div class="card profile-info-card">
+                            <div class="profile-header">
+                                <img src="https://ui-avatars.com/api/?name=Alex+Johnson&background=4f46e5&color=fff&size=200"
+                                    alt="Profile Large" class="profile-pic-large">
+                                <h2>Alex Johnson</h2>
+                                <p id="profile-branch">Computer Science (CSE)</p>
+                                <span class="badge-status status-active">Active Student</span>
+                            </div>
+                            <div class="profile-details">
+                                <div class="detail-row">
+                                    <span class="detail-label">Student ID</span>
+                                    <span class="detail-value">STU-2026-8901</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Email</span>
+                                    <span class="detail-value">alex.j@university.edu</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Phone</span>
+                                    <span class="detail-value" id="profile-phone">+91 98765 43210</span>
+                                </div>
+
+                                <div class="detail-row">
+                                    <span class="detail-label">Year of Study</span>
+                                    <span class="detail-value" id="profile-year">3rd Year</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary btn-block">Edit Profile</button>
+                        </div>
+                        <div class="card profile-stats">
+
+
+                            <h3 style="margin-bottom: 1rem;">Achievements</h3>
+                            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                                <div style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem;">
+                                    <div
+                                        style="width: 50px; height: 50px; border-radius: 50%; background: var(--warning-light); color: var(--warning); display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
+                                        <i class="fa-solid fa-trophy"></i>
+                                    </div>
+                                    <span style="font-size: 0.75rem; font-weight: 600;">Dean's List</span>
+                                </div>
+                                <div style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem;">
+                                    <div
+                                        style="width: 50px; height: 50px; border-radius: 50%; background: var(--success-light); color: var(--success); display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
+                                        <i class="fa-solid fa-medal"></i>
+                                    </div>
+                                    <span style="font-size: 0.75rem; font-weight: 600;">Top 5%</span>
+                                </div>
+                                <div style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem;">
+                                    <div
+                                        style="width: 50px; height: 50px; border-radius: 50%; background: var(--primary-light); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
+                                        <i class="fa-solid fa-code"></i>
+                                    </div>
+                                    <span style="font-size: 0.75rem; font-weight: 600;">Hackathon</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js?v=2"></script>
+</body>
+
+</html>
